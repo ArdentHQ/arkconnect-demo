@@ -92,9 +92,6 @@ export function WalletExtension() {
       state.set("address", await client.getAddress());
       state.set("network", await client.getNetwork());
       const balance = BigNumber((await client.getBalance()) ?? Number.NaN);
-
-      // Guard against non-numeric payloads (e.g. a serialized BigNumber
-      // object arriving as `{}`) so the UI never renders `NaN`.
       state.set("balance", balance.isFinite() ? balance.toString() : 0);
     } catch {
       state.set("address", undefined);
