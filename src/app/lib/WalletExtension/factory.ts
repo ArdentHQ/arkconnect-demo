@@ -1,3 +1,4 @@
+import BigNumber from "bignumber.js";
 import { ArkConnect } from "@ardenthq/ark-connect-sdk";
 import { Coin, NetworkType } from "@/app/lib/Network";
 import { Currency } from "@/app/lib/Currency";
@@ -90,7 +91,8 @@ export function WalletExtension() {
     try {
       state.set("address", await client.getAddress());
       state.set("network", await client.getNetwork());
-      state.set("balance", await client.getBalance());
+      const balance = BigNumber((await client.getBalance()) ?? Number.NaN);
+      state.set("balance", balance.isFinite() ? balance.toString() : 0);
     } catch {
       state.set("address", undefined);
       state.set("balance", 0);
